@@ -1,5 +1,71 @@
+/* Ghostty tabbar — default palette (bg #282c34, fg #ffffff), libadwaita 1.9.
+   Flat + square to match ~/.config/gtk-4.0/gtk.css. Tab bar blends into the
+   terminal (same bg, same 0.9 opacity) instead of sitting on top as gray chrome. */
 
-window {
-  padding: 5px;
-  border-radius: 10px;
+tabbar {
+  font-family: "Literata";
+  font-weight: 500;
+  font-style: italic;
+  font-size: 11px;
+}
+
+tabbar > revealer > box {
+  background-color: alpha(#282c34, 0.9);
+  box-shadow: none;
+  border-bottom: 1px solid alpha(#ffffff, 0.06);
+}
+
+tabbar tabbox {
+  min-height: 26px;
+  padding: 0;
+}
+
+tabbar tabbox > tabboxchild,
+tabbar tab {
+  border-radius: 0;
+}
+
+tabbar tab {
+  min-height: 26px;
+  padding: 0 6px;
+  color: alpha(#ffffff, 0.45);
+  background: none;
+  box-shadow: none;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+tabbar tab:hover {
+  color: alpha(#ffffff, 0.75);
+  background-color: alpha(#ffffff, 0.04);
+}
+
+tabbar tab:selected {
+  color: #ffffff;
+  background-color: alpha(#ffffff, 0.07);
+  /* 6px dot on the left, off-center radial gradient, see tab-dot.svg.
+     Replace USER with your own account name; the file ships beside this CSS
+     as ~/.config/ghostty/tab-dot.svg. */
+  background-image: url("file:///home/USER/.config/ghostty/tab-dot.svg");
+  background-size: 6px 6px;
+  background-position: 10px center;
+  background-repeat: no-repeat;
+  box-shadow: none;
+}
+
+/* No pill separators between tabs. */
+tabbar tabbox > separator {
+  opacity: 0;
+}
+
+tabbar tab button.image-button {
+  min-width: 16px;
+  min-height: 16px;
+  padding: 0;
+  border-radius: 0;
+}
+
+tabbar .start-action,
+tabbar .end-action {
+  padding-top: 2px;
+  padding-bottom: 2px;
 }

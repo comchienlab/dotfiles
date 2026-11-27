@@ -181,7 +181,8 @@ sudo bash <(curl -fsSL https://raw.githubusercontent.com/comchienlab/dotfiles/ma
 This repository also includes configuration files for various tools to maintain a consistent development environment.
 
 -   **Shell:** `config/shell/.zshrc`, `config/shell/.zshfn`, and `config/shell/starship.toml` for a customized and informative shell prompt.
--   **mise:** `config/mise/config.toml` — unified dev toolchain (Java, Maven, Node, Yarn, pnpm, Go, Rust, LazyDocker).
+-   **Machine-local shell config:** `.zshrc` sources `~/.zshalias` when it exists. Keep work paths, VPN gateways, and API tokens there — it is untracked, so machine-specific values survive a `fsetup` run that rewrites `~/.zshrc`.
+-   **mise:** `config/mise/config.toml` — unified dev toolchain (Java, Maven, Node, Yarn, pnpm, Go, Rust, LazyDocker, shellcheck, pake-cli).
 -   **Ghostty:** `config/ghostty/config` and `config/ghostty/custom.css` for the Ghostty terminal emulator.
 -   **Zed:** `config/zed/settings.json` for the Zed code editor.
 
