@@ -1,0 +1,145 @@
+# Assets kept OUT of git (public repo). Checked by bin/assets-check.
+# kind: font (check = fc-list family) | cursor, wallpaper (check = path or glob) | deb (check = dpkg package)
+
+[[asset]]
+name = "Departure Mono Viet"
+kind = "font"
+check = "Departure Mono Viet"
+install_path = "~/.local/share/fonts/DepartureMonoZ-Regular.otf"
+source = "manual: fen's own build (upstream https://github.com/rektdeckard/departure-mono has no Vietnamese glyphs)"
+license = "OFL-1.1"
+note = "custom Viet build of Departure Mono; pixel role"
+
+[[asset]]
+name = "Literata"
+kind = "font"
+check = "Literata"
+install_path = "~/.local/share/fonts/TypeTogether/TrueType/Literata/"
+source = "https://github.com/googlefonts/literata"
+license = "OFL-1.1"
+note = "serif role"
+
+[[asset]]
+name = "Mona Sans"
+kind = "font"
+check = "Mona Sans"
+install_path = "~/.local/share/fonts/Unknown Vendor/TrueType/Mona Sans/"
+source = "https://github.com/github/mona-sans"
+license = "OFL-1.1"
+note = "sans role"
+
+[[asset]]
+name = "IBM Plex Sans"
+kind = "font"
+check = "IBM Plex Sans"
+install_path = "~/.local/share/fonts/Bold Monday/TrueType/IBM Plex Sans/"
+source = "https://github.com/IBM/plex"
+license = "OFL-1.1"
+
+[[asset]]
+name = "Google Sans Code Z"
+kind = "font"
+check = "Google Sans Code Z"
+install_path = "~/.local/share/fonts/Google/TrueType/Google Sans Code Z/"
+source = "manual: fen's own build (upstream https://github.com/googlefonts/googlesans-code)"
+license = "OFL-1.1"
+note = "custom Z build of Google Sans Code; code role"
+
+[[asset]]
+name = "JetBrainsMono Z"
+kind = "font"
+check = "JetBrainsMono Z"
+install_path = "~/.local/share/fonts/JetBrains/TrueType/JetBrainsMono Z/"
+source = "manual: fen's own build (upstream https://github.com/JetBrains/JetBrainsMono)"
+license = "OFL-1.1"
+note = "custom Z build of JetBrains Mono"
+
+[[asset]]
+name = "Phosphor"
+kind = "font"
+check = "Phosphor"
+install_path = "~/.local/share/fonts/phosphor/Phosphor.ttf"
+source = "https://github.com/phosphor-icons/web"
+license = "MIT"
+note = "icon font, regular weight"
+
+[[asset]]
+name = "Phosphor-Fill"
+kind = "font"
+check = "Phosphor-Fill"
+install_path = "~/.local/share/fonts/phosphor/Phosphor-Fill.ttf"
+source = "https://github.com/phosphor-icons/web"
+license = "MIT"
+note = "icon font, fill weight"
+
+[[asset]]
+name = "Phosphor-Light"
+kind = "font"
+check = "Phosphor-Light"
+install_path = "~/.local/share/fonts/phosphor/Phosphor-Light.ttf"
+source = "https://github.com/phosphor-icons/web"
+license = "MIT"
+note = "icon font, light weight"
+
+[[asset]]
+name = "Omarchy Font"
+kind = "font"
+check = "Omarchy Font"
+install_path = "~/.local/share/fonts/OmarchyFont.ttf"
+source = "https://github.com/basecamp/omarchy"
+note = "glyph font from the Omarchy project; check upstream for the exact file"
+
+[[asset]]
+name = "Outage"
+kind = "font"
+check = "Outage"
+install_path = "~/.local/share/fonts/Outage Cut.ttf"
+source = "manual: fen keeps it (file 'Outage Cut.ttf')"
+note = "lock-screen clock font (hyprlock 'Outage Cut')"
+
+[[asset]]
+name = "macOS cursor"
+kind = "cursor"
+check = "~/.icons/macOS/cursors"
+install_path = "~/.icons/macOS (also /usr/share/icons/macOS)"
+source = "https://github.com/ful1e5/apple_cursor"
+license = "GPL-3.0"
+
+[[asset]]
+name = "macOS-White cursor"
+kind = "cursor"
+check = "~/.icons/macOS-White/cursors"
+install_path = "~/.icons/macOS-White (also /usr/share/icons/macOS-White)"
+source = "https://github.com/ful1e5/apple_cursor"
+license = "GPL-3.0"
+
+[[asset]]
+name = "hyprlock wallpaper"
+kind = "wallpaper"
+check = "~/Pictures/bgs/bocchi-4.png"
+install_path = "~/Pictures/bgs/bocchi-4.png"
+source = "manual: fen's own picture"
+note = "path from hyprlock.conf"
+
+[[asset]]
+name = "hyprpaper wallpaper"
+kind = "wallpaper"
+check = "~/Pictures/Wallpapers/background_acsii.png"
+install_path = "~/Pictures/Wallpapers/background_acsii.png"
+source = "manual: fen's own picture"
+note = "path from hyprpaper.conf"
+
+[[asset]]
+name = "lookapp"
+kind = "deb"
+check = "lookapp"
+install_path = "apt/dpkg local .deb"
+source = "manual: local .deb kept by fen (Keyboard-first desktop launcher)"
+
+[[asset]]
+name = "fcitx5-lotus"
+kind = "deb"
+check = "fcitx5-lotus"
+install_path = "apt/dpkg local .deb"
+source = "https://github.com/LotusInputMethod/fcitx5-lotus"
+note = "Vietnamese input method for fcitx5; install the release .deb"

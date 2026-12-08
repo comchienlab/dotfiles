@@ -64,9 +64,23 @@ User Invocation ──> Dependency Pre-flight (gum, git, package managers)
 | `templates/` | Starters meant to be copied into a project: `qkbe.sh` (Flyway migration runner/repair/creation, conflict resolution, entity scaffolding). |
 | `scripts/linux/` | Linux system utilities: `create_swap.sh` (swap file creation), `debloat.sh` (pre-installed package removal), `vps_optimize.sh` (VPS tuning pipeline), `fub_clean.sh` (interactive cleanup assistant), `certbot-kit.sh` (Let's Encrypt certificates for bare IPs). |
 | `scripts/llm/` | AI proxy deployment kits: `setup_9router.sh` (VPS router with tiered memory tuning, self-diagnostics doctor, systemd service) and `setup_cliproxy.sh` (CLIProxyAPI PLUS installer with Go build and Caddy SSL). |
-| `scripts/fonts/` | Font management: `nerdfont-installer.sh` (queries GitHub release API, downloads selected Nerd Fonts, installs to `~/.local/share/fonts`, rebuilds font cache) and `googlefont-installer.sh` (queries Google Fonts repo, custom search, granular file selection). |
+| `scripts/fonts/` | Font management: `font-installer.sh [google|nerd]` (gum TUI: Google Fonts repo search or Nerd Fonts GitHub release, granular file selection, installs to `~/.local/share/fonts`, rebuilds font cache). |
 | `scripts/rclone/` | Cloud storage tooling: `rclone-tool.sh` (interactive TUI for remote browsing, transfer queues, and configuration sync). |
-| `config/` | Reference configurations, never executed: `shell/` (`.zshrc`, `.zshfn`, `starship.toml`), `ghostty/` (`config`, `custom.css`), `zed/` (`settings.json`), and `mise/` (`config.toml` — unified dev toolchain). |
+| `config/` | Live desktop configs linked into `~/.config` by `bin/link.sh`: `hypr/`, `quickshell/`, `ghostty/`, `gtk-3.0/`, `gtk-4.0/`, `fontconfig/`, `icons/default/`, `x11/`, `systemd/`. Reference only (not linked): `shell/`, `zed/`, `mise/`. |
+| `theme/` | `palette.toml` (the one source of look), `DESIGN.md` (the rules), `templates/`, `assets.toml`. See Theme & Desktop. |
+| `hosts/` | Per-machine palette overrides (`<hostname>.toml`). |
+| `tests/` | Theme, link, snapshot and privacy checks. |
+
+---
+
+## Theme & Desktop (one source of look)
+
+- The desktop look (Hyprland, hyprlock, hyprpaper, quickshell, Ghostty, GTK, fontconfig, cursor) comes from ONE file: `theme/palette.toml`. Machine values (wallpaper paths) go in `hosts/<hostname>.toml`.
+- Read `theme/DESIGN.md` before you add or change anything visual. It says which token to use and why, and how to add a new app.
+- `bin/theme-sync` renders the palette into gitignored files (`config/**/palette.*`, ghostty `custom.css` + tab svgs, gtk `settings.ini`, icons `index.theme`, `x11/Xresources`). Never edit those files; edit the palette or `theme/templates/` and re-run it (`--reload` reloads Hyprland and Ghostty).
+- Never write a literal colour, font name or size into a source config: add a token, then consume it.
+- `bin/link.sh` links whole config dirs into `~/.config` (`--check`, `--undo`); `bootstrap.sh` sets up a fresh machine (`--dry-run`, `--no-gui`).
+- Checks: `tests/theme-roundtrip.sh`, `tests/look-snapshot.sh`, `tests/privacy-scan.sh` (public repo), `bin/assets-check` (fonts, cursor, wallpapers are referenced, never committed).
 
 ---
 
@@ -80,8 +94,7 @@ bash fsetup.sh
 
 # Execute utility scripts
 bash scripts/linux/create_swap.sh
-bash scripts/fonts/nerdfont-installer.sh
-bash scripts/fonts/googlefont-installer.sh
+bash scripts/fonts/font-installer.sh
 bash templates/qkbe.sh
 ```
 
@@ -125,7 +138,7 @@ bash scripts/llm/setup_9router.sh doctor --json
 - **Non-POSIX Standard**: Scripts strictly target Bash 4+ or Zsh. Avoid rewriting scripts into POSIX `/bin/sh` syntax.
 - **Shebangs**:
   - `#!/bin/bash` for cross-platform/Linux scripts (`bin/fgit.sh`, `bin/fsetup.sh`, `install.sh`, `templates/qkbe.sh`).
-  - `#!/usr/bin/env bash` for standalone server scripts (`scripts/linux/vps_optimize.sh`, `scripts/linux/fub_clean.sh`, `scripts/fonts/nerdfont-installer.sh`).
+  - `#!/usr/bin/env bash` for standalone server scripts (`scripts/linux/vps_optimize.sh`, `scripts/linux/fub_clean.sh`, `scripts/fonts/font-installer.sh`).
 - Use modern Bash features: `[[ ... ]]` for conditionals, `read -rd '' -a` for array splitting, `<(...)` for process substitution, and `${var%.*}` parameter expansions.
 
 ### Execution Modes & Error Handling
@@ -256,8 +269,7 @@ Starters to **copy**, not source:
 - `scripts/linux/fub_clean.sh`: Interactive multi-select Ubuntu cleanup assistant with dry-run mode.
 - `scripts/linux/certbot-kit.sh`: Let's Encrypt certificate issuance for bare IP addresses via multiple ACME clients.
 - `templates/qkbe.sh`: Backend developer assistant — Flyway migration run/repair/create, conflict resolution, entity scaffolding.
-- `scripts/fonts/nerdfont-installer.sh`: GitHub release scraper and installer for Nerd Fonts.
-- `scripts/fonts/googlefont-installer.sh`: Interactive Google Fonts installer with custom search and granular variant selection.
+- `scripts/fonts/font-installer.sh`: Interactive installer for Google Fonts and Nerd Fonts with search and granular file selection.
 - `scripts/llm/setup_9router.sh`: VPS AI proxy router deployment script with tiered tuning and built-in health check diagnostics.
 - `scripts/rclone/rclone-tool.sh`: Rclone cloud storage management utility.
 

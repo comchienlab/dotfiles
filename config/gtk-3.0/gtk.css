@@ -1,0 +1,29 @@
+@import url("palette.css");
+
+/* Tắt drop-shadow + vuông góc cho app GTK3.
+   VIỀN do extension P7 Borders vẽ (mọi app), không đặt ở đây để khỏi bị viền đôi. */
+
+decoration, decoration.tiled, .solid-csd decoration {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+headerbar, .titlebar, headerbar.titlebar { border-radius: 0; }
+
+messagedialog.csd decoration {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* square-window-corners: outer frames only (2026-10-02).
+   libhandy can round the window itself and its decoration overlay. */
+window.csd:not(.popup):not(.tooltip),
+window.solid-csd:not(.popup):not(.tooltip),
+window.ssd,
+window.csd > decoration,
+window.csd > decoration-overlay,
+window.csd.unified,
+window.csd.unified > decoration,
+window.csd.unified > decoration-overlay {
+  border-radius: 0;
+}

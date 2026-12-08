@@ -1,0 +1,30 @@
+@import url("palette.css");
+
+/* Tắt drop-shadow + vuông góc cho app GTK4/libadwaita.
+   VIỀN do extension P7 Borders vẽ (mọi app), không đặt ở đây để khỏi bị viền đôi. */
+
+window.csd:not(.popup):not(.tooltip):not(.messagedialog),
+window.solid-csd:not(.popup):not(.tooltip):not(.messagedialog),
+window.ssd {
+  box-shadow: none;
+  border-radius: 0;
+  outline: none;
+}
+
+window.csd:not(.popup):not(.tooltip):not(.messagedialog) > *,
+window.ssd > *,
+headerbar, .titlebar, window.csd .top-bar,
+window > contents, window > contents > * {
+  border-radius: 0;
+}
+
+/* square-window-corners: outer frames only (2026-10-02).
+   Include separate message/dialog windows without changing their controls. */
+window.csd:not(.popup):not(.tooltip),
+window.solid-csd:not(.popup):not(.tooltip),
+window.ssd,
+window.csd > contents,
+window.csd > decoration,
+window.csd > decoration-overlay {
+  border-radius: 0;
+}

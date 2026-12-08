@@ -1,72 +1,130 @@
-# Functions delete
 dl() {
   if [ -z "$1" ]; then
-    echo "🗑️  Usage: dl <file-or-folder>"
+    echo "🗑️  Usage: dl <file|glob> [<file|glob> ...]"
     return 1
   fi
 
-  target="$1"
+  local -a targets=()
+  setopt local_options nullglob
+  for pattern in "$@"; do
+    if [[ -e "$pattern" || -L "$pattern" ]]; then
+      targets+=("$pattern")
+    else
+      local -a matches=($~pattern)
+      if (( ${#matches} == 0 )); then
+        echo "❌ No match: '$pattern'"
+      else
+        targets+=("${matches[@]}")
+      fi
+    fi
+  done
 
-  if [ ! -e "$target" ]; then
-    echo "❌ '$target' does not exist."
-    return 1
-  fi
+  (( ${#targets[@]} == 0 )) && return 1
 
-  icon="🗂️"
-  [ -d "$target" ] && icon="📁"
+  local -a deduped=()
+  for t in "${targets[@]}"; do
+    (( ${deduped[(Ie)$t]} )) || deduped+=("$t")
+  done
+  targets=("${deduped[@]}")
 
-  if gum confirm "🗑️  Are you sure you want to delete $icon '$target'?"; then
-    rm -rf "$target"
-    echo "✅ $icon '$target' has been deleted."
+  echo "🗑️  Will trash ${#targets[@]} item(s):"
+  for t in "${targets[@]}"; do
+    local icon="🗂️"
+    [[ -L "$t" ]] && icon="🔗"
+    [[ -d "$t" && ! -L "$t" ]] && icon="📁"
+    echo "  $icon $t"
+  done
+
+  if gum confirm "🗑️  Trash ${#targets[@]} item(s)?"; then
+    local failed=0
+    for t in "${targets[@]}"; do
+      if ! trash -- "$t" 2>/dev/null; then
+        echo "❌ Failed: '$t'"
+        (( failed++ ))
+      fi
+    done
+    if (( failed == 0 )); then
+      echo "✅ Moved ${#targets[@]} item(s) to trash."
+    else
+      echo "⚠️  Moved $((${#targets[@]} - failed)) item(s) to trash. $failed failed."
+    fi
   else
     echo "Cancelled ❎"
   fi
 }
 
 
-# Function to switch to Claude subscription (official)
-use-claude() {
-    cat > ~/.claude/settings.json << 'EOF'
-{
-  "enabledPlugins": {
-    "project-management-suite@claude-code-templates": true,
-    "nextjs-vercel-pro@claude-code-templates": true,
-    "developer-kit@giuseppe.trisciuoglio": true
-  },
-  "alwaysThinkingEnabled": true
-}
-EOF
-    echo "✅ Switched to Claude subscription mode"
-    echo "Run 'claude' in a new terminal to use your Claude.ai subscription"
+install-remote() {
+  if [[ $# -lt 2 ]]; then
+    gum style --foreground 196 "❌ Usage: install-remote <raw-url> <command-name>"
+    gum style --foreground 243 "Example: install-remote https://example.com/script.sh my-tool"
+    return 1
+  fi
+
+  local url="$1"
+  local cmd_name="$2"
+  local bin_path="/usr/local/bin/$cmd_name"
+
+  # Spinner download
+  gum spin --spinner dot --title "📥 Downloading..." -- \
+    sudo curl -fsSL "$url" -o "$bin_path"
+
+  if [[ ! -f "$bin_path" ]]; then
+    gum style --foreground 196 "❌ Failed to download"
+    return 1
+  fi
+
+  # Spinner chmod
+  gum spin --spinner dot --title "🔒 Making executable..." -- \
+    sudo chmod +x "$bin_path"
+
+  # Success animation
+  gum style --foreground 46 "✅ Installation complete!"
+
+  # Progress bar
+  gum progress --total 3 --title "Finalizing..." <<< $'0\n1\n2\n3'
+
+  # Styled output
+  gum style \
+    --border rounded \
+    --padding "1 2" \
+    --foreground 51 \
+    "Command installed: $(gum style --foreground 226 --bold "$cmd_name")" \
+    "Location: $(gum style --foreground 243 "$bin_path")" \
+    "Run: $(gum style --foreground 46 --bold "$cmd_name")"
+
+  # Confirmation
+  gum confirm "Run $cmd_name now?" && $cmd_name || true
 }
 
-# Function to switch to GLM coding
-use-glm() {
-    cat > ~/.claude/settings.json << 'EOF'
-{
-  "env": {
-    "ANTHROPIC_BASE_URL": "https://api.z.ai/api/anthropic",
-    "ANTHROPIC_AUTH_TOKEN": "<KEY>",
-    "ANTHROPIC_DEFAULT_OPUS_MODEL": "GLM-4.6",
-    "ANTHROPIC_DEFAULT_SONNET_MODEL": "GLM-4.6",
-    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "GLM-4.5-Air",
-    "BASH_DEFAULT_TIMEOUT_MS": "3000000",
-    "BASH_MAX_TIMEOUT_MS": "3000000",
-    "MAX_THINKING_TOKENS": "16000",
-    "ENABLE_STREAMING": "true",
-    "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "150000",
-    "MAX_MCP_OUTPUT_TOKENS": "50000"
-  },
-  "enabledPlugins": {
-    "project-management-suite@claude-code-templates": true,
-    "nextjs-vercel-pro@claude-code-templates": true,
-    "developer-kit@giuseppe.trisciuoglio": true
-  },
-  "alwaysThinkingEnabled": true
-}
-EOF
-    echo "✅ Switched to GLM coding mode"
-    echo "Run 'claude' in a new terminal to use GLM models"
+run-remote() {
+  local sudo_cmd=""
+
+  if [[ "$1" == "--sudo" ]]; then
+    sudo_cmd="sudo"
+    shift
+  fi
+
+  if [[ $# -lt 1 ]]; then
+    echo "Usage: run-remote [--sudo] <raw-url>"
+    return 1
+  fi
+
+  $sudo_cmd bash <(curl -fsSL "$1")
 }
 
+
+devtab() {
+  # devtab claude -> mở tab mới, chạy sẵn agent, rồi Ctrl+a | để split thêm editor/shell
+  local agent="${1:-claude}"
+  ghostty -e "$agent"
+}
+
+apt() {
+  # lệnh nala hỗ trợ thì qua nala (tự sudo), còn lại về apt gốc
+  case "$1" in
+    install|remove|purge|update|upgrade|autoremove|search|show|list|history)
+      sudo nala "$@" ;;
+    *) command apt "$@" ;;
+  esac
 }

@@ -7,54 +7,100 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
-  "assistant": {
-    "default_model": {
-      "provider": "zed.dev",
-      "model": "claude-3-5-sonnet-latest"
+  "agent_ui_font_family": "Archivo",
+  "disable_ai": true,
+  "cli_default_open_behavior": "existing_window",
+  "project_panel": {
+    "dock": "left"
+  },
+  "outline_panel": {
+    "dock": "right"
+  },
+  "collaboration_panel": {
+    "dock": "right"
+  },
+  "git_panel": {
+    "dock": "right"
+  },
+  "title_bar": {
+    "show_menus": false,
+  },
+  "language_models": {
+    "openai_compatible": {
+      "OllamaCloud": {
+        "api_url": "https://ollama.com/v1",
+        "available_models": [
+          {
+            "name": "minimax-m2.7:cloud",
+            "max_tokens": 200000,
+            "max_output_tokens": 32000,
+            "max_completion_tokens": 200000,
+            "capabilities": {
+              "tools": true,
+              "images": false,
+              "parallel_tool_calls": false,
+              "prompt_cache_key": false,
+              "chat_completions": true
+            }
+          }
+        ]
+      },
+      "LLM Proxy": {
+        "api_url": "https://your-llm-proxy.example.com/v1",
+        "available_models": [
+          {
+            "name": "kr/claude-sonnet-4.5",
+            "max_tokens": 200000,
+            "max_output_tokens": 32000,
+            "max_completion_tokens": 200000,
+            "capabilities": {
+              "tools": true,
+              "images": false,
+              "parallel_tool_calls": false,
+              "prompt_cache_key": false,
+              "chat_completions": true,
+            },
+          },
+        ],
+      },
     },
-    "version": "2"
   },
-  "autosave": "on_focus_change",
-  "features": {
-    "inline_completion_provider": "zed"
+  "terminal": {
+    "cursor_shape": "bar",
   },
+  "buffer_font_weight": 400.0,
+  "agent": {
+    "dock": "left",
+    "default_model": {
+      "provider": "OllamaCloud",
+      "model": "minimax-m2.7:cloud",
+      "enable_thinking": false,
+    },
+    "favorite_models": [],
+    "play_sound_when_agent_done": "always",
+    "model_parameters": [],
+  },
+  "ui_font_weight": 500.0,
+  "buffer_line_height": "standard",
+  "ui_font_family": "Mona Sans",
+  "minimap": {
+    "show": "never",
+  },
+  "selection_highlight": false,
+  "buffer_font_family": "Departure Mono Viet",
+  "show_completions_on_input": false,
+  "tab_size": 2,
   "telemetry": {
     "diagnostics": false,
-    "metrics": false
+    "metrics": false,
   },
-  "git": {
-    "inline_blame": {
-      "enabled": true,
-      "delay_ms": 1000,
-      "min_column": 80
-    }
-  },
-  "edit_predictions": {
-    "disabled_globs": [
-      "**/.env*",
-      "**/*.pem",
-      "**/*.key",
-      "**/*.cert",
-      "**/*.crt",
-      "**/secrets.yml"
-    ]
-  },
-  "ui_font_family": "JetBrains Mono",
-  "buffer_font_family": "Geist Mono",
-  "terminal": {
-    "font_family": "JetBrainsMono Nerd Font",
-    "font_size": 12,
-    "cursor_shape": "bar"
-  },
-  "buffer_font_weight": 500,
-  "ui_font_size": 14,
-  "buffer_font_size": 14,
-  "buffer_line_height": "comfortable",
+  "icon_theme": "Zed (Default)",
   "base_keymap": "VSCode",
-  "relative_line_numbers": true,
+  "ui_font_size": 13.0,
+  "buffer_font_size": 11.0,
   "theme": {
-    "mode": "system",
-    "light": "Rosé Pine Dawn",
-    "dark": "One Dark"
-  }
+    "mode": "light",
+    "light": "Ayu Light",
+    "dark": "Nord Dark",
+  },
 }

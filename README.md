@@ -56,23 +56,13 @@ sudo curl -fsSL -o /usr/local/bin/cccrclone https://raw.githubusercontent.com/co
 </details>
 
 <details>
-<summary><code>nerdfont-installer.sh</code> - Install Nerd Fonts</summary>
+<summary><code>font-installer.sh</code> - Install Google Fonts or Nerd Fonts</summary>
 
-Installs Nerd Fonts, which are popular for developers and provide a wide range of glyphs and icons.
-
-To run:
-```sh
-bash <(curl -fsSL https://raw.githubusercontent.com/comchienlab/dotfiles/main/scripts/fonts/nerdfont-installer.sh)
-```
-</details>
-<details>
-<summary><code>googlefont-installer.sh</code> - Install Google Fonts</summary>
-
-Interactive TUI installer for Google Fonts with curated developer/UI fonts, custom font search, and granular font variant selection.
+Interactive TUI (gum): pick Google Fonts or Nerd Fonts, fuzzy-search a family, choose the files, install to `~/.local/share/fonts`. Pass `google` or `nerd` to skip the first menu. Local .ttf/.otf files: the zsh function `fontin <file|dir>...`.
 
 To run:
 ```sh
-bash <(curl -fsSL https://raw.githubusercontent.com/comchienlab/dotfiles/main/scripts/fonts/googlefont-installer.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/comchienlab/dotfiles/main/scripts/fonts/font-installer.sh)
 ```
 </details>
 
@@ -178,10 +168,13 @@ sudo bash <(curl -fsSL https://raw.githubusercontent.com/comchienlab/dotfiles/ma
 
 ## ⚙️ Configuration Files
 
+-   **Desktop theme:** one source of look, `theme/palette.toml`, rendered by `bin/theme-sync` into Hyprland, hyprlock, quickshell, Ghostty, GTK, fontconfig and cursor configs. Rules for anything new: `theme/DESIGN.md`. Fresh machine: `bash bootstrap.sh` (links config dirs with `bin/link.sh`).
+
 This repository also includes configuration files for various tools to maintain a consistent development environment.
 
 -   **Shell:** `config/shell/.zshrc`, `config/shell/.zshfn`, and `config/shell/starship.toml` for a customized and informative shell prompt.
--   **mise:** `config/mise/config.toml` — unified dev toolchain (Java, Maven, Node, Yarn, pnpm, Go, Rust, LazyDocker).
+-   **Machine-local shell config:** `.zshrc` sources `~/.zshalias` when it exists. Keep work paths, VPN gateways, and API tokens there — it is untracked, so machine-specific values survive a `fsetup` run that rewrites `~/.zshrc`.
+-   **mise:** `config/mise/config.toml` — unified dev toolchain (Java, Maven, Node, Yarn, pnpm, Go, Rust, LazyDocker, shellcheck, pake-cli).
 -   **Ghostty:** `config/ghostty/config` and `config/ghostty/custom.css` for the Ghostty terminal emulator.
 -   **Zed:** `config/zed/settings.json` for the Zed code editor.
 
@@ -198,7 +191,8 @@ scripts/linux/          Linux system utilities
 scripts/llm/            AI proxy deployment kits
 scripts/fonts/          Font installers (Nerd Fonts, Google Fonts)
 scripts/rclone/         rclone tooling
-config/                 reference configurations (shell, ghostty, zed, mise)
+config/                 desktop configs linked into ~/.config (hypr, quickshell, ghostty, gtk, fontconfig, icons); reference configs (shell, zed, mise)
+theme/                  palette.toml (one source of look), DESIGN.md, templates/
 ```
 
 ### Writing a new script
