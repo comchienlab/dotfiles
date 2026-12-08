@@ -353,20 +353,20 @@ EOF
     "🔠 Install Nerd Fonts")
         gum style --foreground 46 "Running Nerd Font installer..."
         SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-        if [[ -f "$SCRIPT_DIR/../scripts/fonts/nerdfont-installer.sh" ]]; then
-            bash "$SCRIPT_DIR/../scripts/fonts/nerdfont-installer.sh"
+        if [[ -f "$SCRIPT_DIR/../scripts/fonts/font-installer.sh" ]]; then
+            bash "$SCRIPT_DIR/../scripts/fonts/font-installer.sh" nerd
         else
-            bash <(curl -fsSL https://raw.githubusercontent.com/comchienlab/dotfiles/main/scripts/fonts/nerdfont-installer.sh)
+            bash <(curl -fsSL https://raw.githubusercontent.com/comchienlab/dotfiles/main/scripts/fonts/font-installer.sh) nerd
         fi
         ;;
 
     "🔤 Install Google Fonts")
         gum style --foreground 46 "Running Google Fonts installer..."
         SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-        if [[ -f "$SCRIPT_DIR/../scripts/fonts/googlefont-installer.sh" ]]; then
-            bash "$SCRIPT_DIR/../scripts/fonts/googlefont-installer.sh"
+        if [[ -f "$SCRIPT_DIR/../scripts/fonts/font-installer.sh" ]]; then
+            bash "$SCRIPT_DIR/../scripts/fonts/font-installer.sh" google
         else
-            bash <(curl -fsSL https://raw.githubusercontent.com/comchienlab/dotfiles/main/scripts/fonts/googlefont-installer.sh)
+            bash <(curl -fsSL https://raw.githubusercontent.com/comchienlab/dotfiles/main/scripts/fonts/font-installer.sh) google
         fi
         ;;
     "💾 Create Swap File")
