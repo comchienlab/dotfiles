@@ -1,7 +1,7 @@
 # Implementation Plan: Google Fonts TUI Installer
 
 **Target Slug:** `google-font-installer`  
-**Status:** In Progress (Plan Locked)  
+**Status:** Done, superseded: merged with the Nerd Fonts installer into `scripts/fonts/font-installer.sh` (2026-12-08)  
 **Primary Deliverable:** `scripts/fonts/googlefont-installer.sh`
 
 ---
