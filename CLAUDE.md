@@ -49,7 +49,7 @@ This is a dotfiles repository containing shell scripts and configuration files f
 
 ### Terminal and Editor Configurations
 - `config/ghostty/config` - Ghostty terminal emulator settings (fonts, keybindings, appearance)
-- `config/ghostty/custom.css` - Custom styling for Ghostty terminal
+- `config/ghostty/custom.css` - Ghostty window styling, rendered from `theme/templates/ghostty/custom.css` (gitignored)
 - `config/zed/settings.json` - Zed editor configuration (fonts, themes, assistant settings)
 
 ### Shell Environment

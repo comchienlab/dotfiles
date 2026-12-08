@@ -1,10 +1,45 @@
 # My Dotfiles
 
-My personal collection of dotfiles and scripts to streamline the setup of a new Linux environment.
+Ubuntu + Hyprland desktop dotfiles, themed from one file, plus the CLI tools and scripts I use to set up dev machines and servers.
 
-## 🚀 Installation
+![Ghostty on the themed desktop](docs/screenshots/terminal.png)
 
-Run the following command to install the necessary tools and set up the environment:
+## 🖥️ Desktop (Hyprland)
+
+Hyprland with hyprlock, hypridle and hyprpaper; a quickshell bar with popups, notifications, a polkit agent and a power menu; Ghostty; GTK 3/4; fontconfig and the cursor. Every colour, font, size, icon glyph, spacing and motion value lives in one file: `theme/palette.toml`.
+
+![bar](docs/screenshots/bar.png)
+
+<p>
+  <img src="docs/screenshots/notification.png" width="300" alt="notification card">
+  <img src="docs/screenshots/power.png" width="450" alt="power menu">
+</p>
+
+![lock screen](docs/screenshots/lock.png)
+
+### Set up a new machine
+
+```sh
+git clone https://github.com/comchienlab/dotfiles.git ~/Lab/dotfiles
+cd ~/Lab/dotfiles
+bash bootstrap.sh --dry-run   # show what would change
+bash bootstrap.sh             # apt sources, packages, fonts, links, theme, user units, gsettings
+```
+
+Every step is idempotent and can run alone (`--only fonts`); `--no-gui` skips the steps that need a running session. Existing `~/.config` dirs are moved to `<dir>.pre-dotfiles.<date>`, and `bash bin/link.sh --undo` puts them back. Fonts, the cursor and wallpapers are not stored in the repo: `theme/assets.toml` lists them and `bin/assets-check` reports what is missing.
+
+### Change the look
+
+1. Edit a token in `theme/palette.toml`. A value for one machine only goes in `hosts/<hostname>.toml`.
+2. Run `bin/theme-sync --reload`. It renders the Hyprland `$vars`, quickshell `palette.json`, Ghostty, GTK, fontconfig, Xresources and cursor files, then reloads Hyprland, quickshell and Ghostty.
+
+The rendered files are gitignored, so never edit them. Read `theme/DESIGN.md` before you add anything visual. Checks: `bin/theme-sync --validate`, `bash tests/theme-roundtrip.sh`, `bash tests/privacy-scan.sh`.
+
+---
+
+## 🚀 CLI tools installation
+
+`install.sh` installs the `fsetup` and `fgit` commands below to `~/.local/bin`:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/comchienlab/dotfiles/main/install.sh | bash
@@ -168,14 +203,13 @@ sudo bash <(curl -fsSL https://raw.githubusercontent.com/comchienlab/dotfiles/ma
 
 ## ⚙️ Configuration Files
 
--   **Desktop theme:** one source of look, `theme/palette.toml`, rendered by `bin/theme-sync` into Hyprland, hyprlock, quickshell, Ghostty, GTK, fontconfig and cursor configs. Rules for anything new: `theme/DESIGN.md`. Fresh machine: `bash bootstrap.sh` (links config dirs with `bin/link.sh`).
-
+-   **Desktop:** see the Desktop (Hyprland) section above.
 This repository also includes configuration files for various tools to maintain a consistent development environment.
 
 -   **Shell:** `config/shell/.zshrc`, `config/shell/.zshfn`, and `config/shell/starship.toml` for a customized and informative shell prompt.
 -   **Machine-local shell config:** `.zshrc` sources `~/.zshalias` when it exists. Keep work paths, VPN gateways, and API tokens there — it is untracked, so machine-specific values survive a `fsetup` run that rewrites `~/.zshrc`.
 -   **mise:** `config/mise/config.toml` — unified dev toolchain (Java, Maven, Node, Yarn, pnpm, Go, Rust, LazyDocker, shellcheck, pake-cli).
--   **Ghostty:** `config/ghostty/config` and `config/ghostty/custom.css` for the Ghostty terminal emulator.
+-   **Ghostty:** `config/ghostty/config`; its `custom.css` and tab icons are rendered from `theme/templates/ghostty/`.
 -   **Zed:** `config/zed/settings.json` for the Zed code editor.
 
 ---
@@ -183,8 +217,9 @@ This repository also includes configuration files for various tools to maintain 
 ## 📁 Repository Layout
 
 ```
-install.sh              bootstrap installer
-bin/                    commands installed to ~/.local/bin (fgit, fsetup)
+install.sh              CLI tools installer (fgit, fsetup)
+bootstrap.sh            desktop setup for a fresh Ubuntu machine
+bin/                    fgit, fsetup; theme-sync, link.sh, assets-check
 base/                   shared shell helpers sourced by other scripts
 templates/              starters to copy into a project
 scripts/linux/          Linux system utilities
@@ -192,7 +227,10 @@ scripts/llm/            AI proxy deployment kits
 scripts/fonts/          Font installers (Nerd Fonts, Google Fonts)
 scripts/rclone/         rclone tooling
 config/                 desktop configs linked into ~/.config (hypr, quickshell, ghostty, gtk, fontconfig, icons); reference configs (shell, zed, mise)
-theme/                  palette.toml (one source of look), DESIGN.md, templates/
+theme/                  palette.toml (one source of look), DESIGN.md, assets.toml, templates/
+hosts/                  per-machine theme overrides
+tests/                  theme roundtrip, look snapshot, privacy scan
+docs/                   screenshots, plans
 ```
 
 ### Writing a new script

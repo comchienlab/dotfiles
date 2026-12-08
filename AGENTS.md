@@ -259,7 +259,7 @@ Starters to **copy**, not source:
 - `config/shell/.zshfn`: Modular Zsh helper functions (safe delete `dl`, Claude Code profile switchers `use-claude` and `use-glm`).
 - `config/shell/starship.toml`: Prompt theme configuration with Catppuccin Mocha color scheme.
 - `config/ghostty/config`: Ghostty terminal configuration (fonts, opacity, keybindings, clipboard safety).
-- `config/ghostty/custom.css`: GTK CSS sheet for Ghostty terminal window padding and border radius.
+- `config/ghostty/custom.css`: GTK CSS sheet for the Ghostty window (tabs, padding, radius). Rendered from `theme/templates/ghostty/custom.css` by `bin/theme-sync`; gitignored.
 - `config/zed/settings.json`: Zed editor configuration with Claude 3.5 Sonnet, disabled telemetry, and Geist/JetBrains fonts.
 
 ### Specialized Infrastructure Scripts
