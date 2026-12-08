@@ -23,8 +23,7 @@ This is a dotfiles repository containing shell scripts and configuration files f
 - `scripts/linux/create_swap.sh` - Linux swap file creation
 - `scripts/linux/debloat.sh` - Remove unnecessary system packages
 - `scripts/rclone/rclone-tool.sh` - Cloud storage management tool installer
-- `scripts/fonts/nerdfont-installer.sh` - Nerd Fonts installer
-- `scripts/fonts/googlefont-installer.sh` - Google Fonts installer
+- `scripts/fonts/font-installer.sh [google|nerd]` - Google Fonts / Nerd Fonts installer
 
 ## Development and Testing
 
@@ -36,6 +35,15 @@ This is a dotfiles repository containing shell scripts and configuration files f
 ### Dependencies
 - **Required**: `gum` (interactive CLI components) - scripts auto-install if missing
 - **Optional**: Various package managers (brew, apt, snap) depending on platform
+
+## Theme & Desktop (one source of look)
+
+- The desktop look (Hyprland, hyprlock, hyprpaper, quickshell, Ghostty, GTK, fontconfig, cursor) comes from ONE file: `theme/palette.toml`. Machine values (wallpaper paths) go in `hosts/<hostname>.toml`.
+- Read `theme/DESIGN.md` before you add or change anything visual. It says which token to use and why, and how to add a new app.
+- `bin/theme-sync` renders the palette into gitignored files (`config/**/palette.*`, ghostty `custom.css` + tab svgs, gtk `settings.ini`, icons `index.theme`, `x11/Xresources`). Never edit those files; edit the palette or `theme/templates/` and re-run it (`--reload` reloads Hyprland and Ghostty).
+- Never write a literal colour, font name or size into a source config: add a token, then consume it.
+- `bin/link.sh` links whole config dirs into `~/.config` (`--check`, `--undo`); `bootstrap.sh` sets up a fresh machine (`--dry-run`, `--no-gui`).
+- Checks: `tests/theme-roundtrip.sh`, `tests/look-snapshot.sh`, `tests/privacy-scan.sh` (public repo), `bin/assets-check` (fonts, cursor, wallpapers are referenced, never committed).
 
 ## Configuration Files
 

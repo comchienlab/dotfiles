@@ -1,0 +1,6 @@
+# hosts/tinhpt.toml: overrides merged over theme/palette.toml on the machine named "tinhpt".
+# Only machine-specific values belong here (paths, per-screen tweaks).
+
+[wallpaper]
+desktop = "~/Pictures/Wallpapers/background_acsii.png"   # hyprpaper
+lock = "~/Pictures/bgs/bocchi-4.png"                     # hyprlock background
