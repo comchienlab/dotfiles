@@ -51,39 +51,45 @@ codename()  { . /etc/os-release; printf '%s' "${VERSION_CODENAME:-}"; }
 
 # ---------------------------------------------------------------- 1. apt sources
 step_apt_sources() {
-  say "apt sources (danklinux, ghostty-ubuntu, skwir, charm)"
+  say "apt sources (duxlabs, ghostty-ubuntu, skwir, charm)"
   have apt-get || { skip "no apt-get: not a Debian/Ubuntu system"; return 0; }
   local cn; cn="$(codename)"
 
   # PPAs go through add-apt-repository (software-properties-common)
   local need_sp=0
   if ! have add-apt-repository; then need_sp=1; fi
-  local ppa_dank=/etc/apt/sources.list.d/avengemedia-ubuntu-danklinux-${cn}.sources
+  # quickshell comes from duxlabs/dux-repo (the old avengemedia/danklinux PPA is
+  # deprecated upstream and points there)
+  local ppa_dux=/etc/apt/sources.list.d/duxlabs-ubuntu-dux-repo-${cn}.sources
   local ppa_ghos=/etc/apt/sources.list.d/mkasberg-ubuntu-ghostty-ubuntu-${cn}.sources
-  if [[ -e "$ppa_dank" && -e "$ppa_ghos" ]]; then
+  if [[ -e "$ppa_dux" && -e "$ppa_ghos" ]]; then
     skip "both PPAs present"
   else
     if (( need_sp )); then
       priv apt-get install -y software-properties-common
     fi
-    if [[ -e "$ppa_dank" ]]; then skip "danklinux PPA present"
-    else priv add-apt-repository -y -n ppa:avengemedia/danklinux; APT_DIRTY=1; fi
+    if [[ -e "$ppa_dux" ]]; then skip "duxlabs PPA present"
+    else priv add-apt-repository -y -n ppa:duxlabs/dux-repo; APT_DIRTY=1; fi
     if [[ -e "$ppa_ghos" ]]; then skip "ghostty-ubuntu PPA present"
     else priv add-apt-repository -y -n ppa:mkasberg/ghostty-ubuntu; APT_DIRTY=1; fi
   fi
 
   local pref=/etc/apt/preferences.d/ghostty-mkasberg.pref
-  if [[ -e "$pref" ]]; then skip "$pref present"
+  if grep -qs 'LP-PPA-duxlabs-dux-repo' "$pref"; then skip "$pref present"
   else
     write_root "$pref" <<'PREF'
 # Managed by dotfiles bootstrap.sh.
-# ghostty ships from both the Dank Linux PPA and the ghostty-ubuntu PPA.
+# ghostty ships from the duxlabs PPA (and the old Dank Linux PPA) as well as ghostty-ubuntu.
 # ghostty-ubuntu is the .deb linked from ghostty.org/docs/install/binary, so force it:
 #   1001 -> always beats the 500s, even across a version downgrade
-#   -1   -> danklinux never provides ghostty (fallback = ubuntu universe)
+#   -1   -> duxlabs / danklinux never provide ghostty (fallback = ubuntu universe)
 Package: ghostty
 Pin: release o=LP-PPA-mkasberg-ghostty-ubuntu
 Pin-Priority: 1001
+
+Package: ghostty
+Pin: release o=LP-PPA-duxlabs-dux-repo
+Pin-Priority: -1
 
 Package: ghostty
 Pin: release o=LP-PPA-avengemedia-danklinux
